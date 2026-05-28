@@ -1,0 +1,26 @@
+---
+- name: Install and configure nginx wit PHP
+  hosts: linux
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Install PHP-FPM
+      apt:
+        name: php-fpm
+        state: present
+
+    - name: Enabled and start nginx
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
+ 
